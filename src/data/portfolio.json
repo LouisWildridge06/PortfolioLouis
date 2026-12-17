@@ -1,0 +1,126 @@
+{
+  "config": {
+    "formspreeUrl": "https://formspree.io/f/VOTRE_ID_FORMSPREE",
+    "email": "votre.email@exemple.com",
+    "linkedin": "https://www.linkedin.com/in/louis-wildridge-9b6300395/",
+    "github": ""
+  },
+  "hero": {
+    "kicker": "Portfolio de BTS SIO, option SLAM",
+    "title": "Louis Wildridge",
+    "role": "Développeur web en formation",
+    "lead": "Je conçois et développe des applications web, du modèle de données à l'interface. PHP, PostgreSQL et bonnes pratiques RGPD sont mon terrain de jeu."
+  },
+  "fiche": [
+    ["Formation", "BTS SIO option SLAM"],
+    ["École", "MédiaSchool"],
+    ["Spécialité", "Applications web"],
+    ["Projets", "CRM Nice Volley Ball, Iris-space"],
+    ["Statut", "À la recherche de projets et de stages"]
+  ],
+  "competences": [
+    {
+      "groupe": "Langages",
+      "items": ["PHP", "HTML / CSS", "JavaScript", "SQL"]
+    },
+    {
+      "groupe": "Frameworks et outils",
+      "items": ["Slim 4", "Twig", "Tailwind / DaisyUI", "Bootstrap", "React", "Docker"]
+    },
+    {
+      "groupe": "Données",
+      "items": ["PostgreSQL", "MySQL / PDO", "Modélisation UML"]
+    },
+    {
+      "groupe": "Méthode et conformité",
+      "items": ["Gestion de projet", "RGPD", "Cadrage / RACI"]
+    }
+  ],
+  "projets": [
+    {
+      "id": "crm-nvb",
+      "categorie": "formation",
+      "periode": "BTS SIO · Stage",
+      "titre": "CRM Nice Volley Ball",
+      "icon": "bi-bar-chart-line",
+      "description": "Tableau de bord de gestion pour un club sportif : statistiques, courbe d'affluence, intégration Weezevent et Brevo.",
+      "details": "Conception d'un CRM interne permettant au club de centraliser les données spectateurs, suivre l'affluence par match et automatiser l'envoi de campagnes via Brevo à partir des données Weezevent.",
+      "tags": ["Dashboard", "Weezevent", "Brevo"],
+      "demoUrl": "",
+      "githubUrl": "",
+      "document": null,
+      "images": [
+        {
+          "path": "documents/projet/image nvb/capture nvb1.png",
+          "alt": "Capture du CRM Nice Volley Ball"
+        }
+      ]
+    },
+    {
+      "id": "iris-space",
+      "categorie": "formation",
+      "periode": "BTS SIO",
+      "titre": "Projet Iris-space",
+      "icon": "bi-diagram-3",
+      "description": "Application de gestion scolaire avec arborescence de navigation en accordéon.",
+      "details": "Application web structurée autour d'une navigation hiérarchique en accordéon pour faciliter la consultation des ressources et dossiers scolaires.",
+      "tags": ["Vite", "Tailwind CSS"],
+      "demoUrl": "",
+      "githubUrl": "",
+      "document": {
+        "label": "Dossier du projet",
+        "path": "documents/projets/projet-iris-space.pdf",
+        "format": "PDF"
+      },
+      "images": []
+    },
+    {
+      "id": "factura",
+      "categorie": "formation",
+      "periode": "BTS SIO",
+      "titre": "TP Factura",
+      "icon": "bi-file-earmark-text",
+      "description": "Document de cadrage BTS SIO : matrice RACI, registre des risques, tableau besoin / existant / écart.",
+      "details": "Dossier complet de gestion de projet réalisé dans le cadre du BTS SIO SLAM : définition du périmètre, responsabilités RACI et analyse des risques.",
+      "tags": ["Gestion de projet", "RACI"],
+      "demoUrl": "",
+      "githubUrl": "",
+      "document": {
+        "label": "Dossier de cadrage",
+        "path": "documents/projets/cadrage-media-pizza.docx",
+        "format": "DOCX"
+      },
+      "images": []
+    }
+  ],
+  "veille": [
+    {
+      "id": "veille-ia",
+      "titre": "L'intégration de l'IA dans les moteurs de recherche",
+      "theme": "Intelligence Artificielle",
+      "date": "2025",
+      "description": "Dossier de veille : enjeux, méthodologie de collecte et sources sur la transformation de la recherche web par les LLM.",
+      "pointsCles": [
+        "Comparaison entre moteurs traditionnels (indexation) et moteurs génératifs (RAG / synthèse).",
+        "Enjeux de fiabilité des sources, hallucinations et impact sur le référencement (SEO / GEO).",
+        "Suivi régulier via agrégateurs RSS, newsletters spécialisées et tests d'outils."
+      ],
+      "sources": [],
+      "path": "documents/veille/veille-rgpd.pdf",
+      "format": "PDF"
+    }
+  ],
+  "autres": [],
+  "synthese": {
+    "titre": "Tableau de synthèse",
+    "description": "Réalisations professionnelles de mon année de BTS SIO SLAM et de mon stage (épreuve E5).",
+    "path": "documents/tableau synthese/Louis Wildridge Tableau de synthèse - Epreuve E5 - 2025.xlsx",
+    "format": "XLSX"
+  },
+  "cv": {
+    "titre": "Mon CV",
+    "description": "Première année de BTS SIO SLAM.",
+    "path": "documents/CV ajour/CV Louis W 1er année bts (4).png",
+    "format": "PNG"
+  }
+}

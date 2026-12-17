@@ -75,21 +75,45 @@
       "images": []
     },
     {
-      "id": "factura",
+      "id": "backstage",
       "categorie": "formation",
       "periode": "BTS SIO",
-      "titre": "TP Factura",
-      "icon": "bi-file-earmark-text",
-      "description": "Document de cadrage BTS SIO : matrice RACI, registre des risques, tableau besoin / existant / écart.",
-      "details": "Dossier complet de gestion de projet réalisé dans le cadre du BTS SIO SLAM : définition du périmètre, responsabilités RACI et analyse des risques.",
-      "tags": ["Gestion de projet", "RACI"],
+      "titre": "BackStage",
+      "icon": "bi-layers",
+      "description": "Projet BackStage — présentation, captures et livrables à venir.",
+      "details": "",
+      "tags": ["BackStage", "À venir"],
       "demoUrl": "",
       "githubUrl": "",
-      "document": {
-        "label": "Dossier de cadrage",
-        "path": "documents/projets/cadrage-media-pizza.docx",
-        "format": "DOCX"
-      },
+      "document": null,
+      "images": []
+    },
+    {
+      "id": "projet-perso-1",
+      "categorie": "perso",
+      "periode": "Perso · À venir",
+      "titre": "Projet personnel #1",
+      "icon": "bi-code-slash",
+      "description": "Emplacement réservé pour un projet personnel que je présenterai prochainement.",
+      "details": "",
+      "tags": ["À venir"],
+      "demoUrl": "",
+      "githubUrl": "",
+      "document": null,
+      "images": []
+    },
+    {
+      "id": "projet-perso-2",
+      "categorie": "perso",
+      "periode": "Perso · À venir",
+      "titre": "Projet personnel #2",
+      "icon": "bi-globe",
+      "description": "Emplacement réservé pour un second projet personnel à destination des entreprises et de l'oral.",
+      "details": "",
+      "tags": ["À venir"],
+      "demoUrl": "",
+      "githubUrl": "",
+      "document": null,
       "images": []
     }
   ],

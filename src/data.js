@@ -34,6 +34,7 @@ export const sections = [
   { id: 'accueil', label: 'Accueil' },
   { id: 'competences', label: 'Compétences' },
   { id: 'projets', label: 'Projets' },
+  { id: 'futur', label: 'Projets futurs' },
   { id: 'veille', label: 'Veille' },
   { id: 'autres', label: 'Autres' },
   { id: 'synthese', label: 'Synthèse' },
@@ -47,6 +48,7 @@ export const hero = portfolio.hero
 export const fiche = portfolio.fiche
 export const competences = portfolio.competences
 export const projets = portfolio.projets
+export const futur = portfolio.futur
 export const veille = portfolio.veille
 export const autres = portfolio.autres
 export const synthese = portfolio.synthese

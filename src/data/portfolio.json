@@ -87,36 +87,37 @@
       "githubUrl": "",
       "document": null,
       "images": []
-    },
-    {
-      "id": "projet-perso-1",
-      "categorie": "perso",
-      "periode": "Perso · À venir",
-      "titre": "Projet personnel #1",
-      "icon": "bi-code-slash",
-      "description": "Emplacement réservé pour un projet personnel que je présenterai prochainement.",
-      "details": "",
-      "tags": ["À venir"],
-      "demoUrl": "",
-      "githubUrl": "",
-      "document": null,
-      "images": []
-    },
-    {
-      "id": "projet-perso-2",
-      "categorie": "perso",
-      "periode": "Perso · À venir",
-      "titre": "Projet personnel #2",
-      "icon": "bi-globe",
-      "description": "Emplacement réservé pour un second projet personnel à destination des entreprises et de l'oral.",
-      "details": "",
-      "tags": ["À venir"],
-      "demoUrl": "",
-      "githubUrl": "",
-      "document": null,
-      "images": []
     }
   ],
+  "futur": {
+    "description": "Les domaines que je vise après mon BTS SIO SLAM : développement de jeux vidéo, DevOps et ingénierie logicielle.",
+    "items": [
+      {
+        "id": "futur-jv",
+        "titre": "Développement Jeux Vidéo",
+        "horizon": "Objectif post-diplôme",
+        "icon": "bi-controller",
+        "description": "Concevoir des mécaniques de gameplay, des outils ou des systèmes temps réel sur des moteurs comme Unity, Godot ou Unreal Engine.",
+        "tags": ["C# / C++", "Gameplay", "3D / Temps réel"]
+      },
+      {
+        "id": "futur-devops",
+        "titre": "DevOps & Infrastructure",
+        "horizon": "Objectif post-diplôme",
+        "icon": "bi-hdd-network",
+        "description": "Automatiser le déploiement et fiabiliser les environnements de production : pipelines CI/CD, Docker, orchestration et monitoring.",
+        "tags": ["Docker", "CI/CD", "Linux / Cloud"]
+      },
+      {
+        "id": "futur-dev",
+        "titre": "Développement Applicatif & Web",
+        "horizon": "Objectif post-diplôme",
+        "icon": "bi-code-square",
+        "description": "Poursuivre dans le développement full-stack, concevoir des architectures API robustes et sécurisées, et monter en compétence en entreprise.",
+        "tags": ["Full-Stack", "API", "Architecture"]
+      }
+    ]
+  },
   "veille": [
     {
       "id": "veille-ia",

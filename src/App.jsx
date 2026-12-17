@@ -3,6 +3,7 @@ import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
+import FutureGoals from './components/FutureGoals.jsx'
 import Veille from './components/Veille.jsx'
 import Autres from './components/Autres.jsx'
 import Synthese from './components/Synthese.jsx'
@@ -53,6 +54,7 @@ export default function App() {
         <Hero hero={portfolio.hero} fiche={portfolio.fiche} />
         <Skills competences={portfolio.competences} />
         <Projects projets={portfolio.projets} onPreview={setPreviewItem} />
+        <FutureGoals futur={portfolio.futur} />
         <Veille veille={portfolio.veille} onPreview={setPreviewItem} />
         <Autres autres={portfolio.autres} onPreview={setPreviewItem} />
         <Synthese synthese={portfolio.synthese} onPreview={setPreviewItem} />

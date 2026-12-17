@@ -3,6 +3,7 @@ import { getExtension, isExternalUrl } from '../data.js'
 
 const TABS = [
   { id: 'projets', label: 'Projets' },
+  { id: 'futur', label: 'Projets futurs' },
   { id: 'veille', label: 'Veille' },
   { id: 'autres', label: 'Autres / Ressources' },
   { id: 'docs', label: 'CV & Synthèse' },
@@ -12,6 +13,9 @@ const TABS = [
 
 const ICON_OPTIONS = [
   { value: 'bi-code-slash', label: 'Code' },
+  { value: 'bi-controller', label: 'Jeux vidéo' },
+  { value: 'bi-hdd-network', label: 'DevOps / Infra' },
+  { value: 'bi-code-square', label: 'Développement' },
   { value: 'bi-bar-chart-line', label: 'Dashboard' },
   { value: 'bi-diagram-3', label: 'Architecture' },
   { value: 'bi-globe', label: 'Application Web' },
@@ -575,6 +579,155 @@ export default function StudioModal({ portfolio, localFiles = [], onFilesChange,
                 ) : (
                   <p className="empty-state">Sélectionne ou ajoute un projet à gauche.</p>
                 )}
+              </div>
+            </div>
+          )}
+
+          {/* ---------------- PROJETS FUTURS ---------------- */}
+          {tab === 'futur' && (
+            <div className="studio__form studio__form--single">
+              <div className="studio__box">
+                <div className="studio__box-head">
+                  <span>Introduction de la section</span>
+                </div>
+                <label className="field">
+                  <span>Sous-titre affiché</span>
+                  <textarea
+                    rows="2"
+                    value={draft.futur?.description || ''}
+                    onChange={(e) =>
+                      updateDraft((n) => ({
+                        ...n,
+                        futur: { ...(n.futur || { items: [] }), description: e.target.value },
+                      }))
+                    }
+                  />
+                </label>
+              </div>
+
+              <div className="studio__box">
+                <div className="studio__box-head">
+                  <span>Objectifs &amp; domaines visés ({draft.futur?.items?.length || 0})</span>
+                  <button
+                    type="button"
+                    className="btn btn--ghost btn--sm"
+                    onClick={() =>
+                      updateDraft((n) => ({
+                        ...n,
+                        futur: {
+                          ...(n.futur || {}),
+                          items: [
+                            ...(n.futur?.items || []),
+                            {
+                              id: makeId('futur'),
+                              titre: 'Nouveau domaine visé',
+                              horizon: 'Objectif post-diplôme',
+                              icon: 'bi-compass',
+                              description: 'Ce que je souhaite faire ou apprendre dans ce domaine.',
+                              tags: ['À explorer'],
+                            },
+                          ],
+                        },
+                      }))
+                    }
+                  >
+                    <i className="bi bi-plus-lg" /> Ajouter un objectif
+                  </button>
+                </div>
+
+                {(draft.futur?.items || []).map((item, idx) => (
+                  <div key={item.id} className="studio__box">
+                    <div className="studio__row">
+                      <label className="field">
+                        <span>Titre</span>
+                        <input
+                          type="text"
+                          value={item.titre || ''}
+                          onChange={(e) =>
+                            updateDraft((n) => {
+                              n.futur.items[idx].titre = e.target.value
+                              return n
+                            })
+                          }
+                        />
+                      </label>
+                      <label className="field">
+                        <span>Icône</span>
+                        <select
+                          value={item.icon || 'bi-compass'}
+                          onChange={(e) =>
+                            updateDraft((n) => {
+                              n.futur.items[idx].icon = e.target.value
+                              return n
+                            })
+                          }
+                        >
+                          {ICON_OPTIONS.map((o) => (
+                            <option key={o.value} value={o.value}>{o.label}</option>
+                          ))}
+                        </select>
+                      </label>
+                    </div>
+                    <div className="studio__row">
+                      <label className="field">
+                        <span>Horizon (badge)</span>
+                        <input
+                          type="text"
+                          value={item.horizon || ''}
+                          onChange={(e) =>
+                            updateDraft((n) => {
+                              n.futur.items[idx].horizon = e.target.value
+                              return n
+                            })
+                          }
+                        />
+                      </label>
+                      <label className="field">
+                        <span>Tags (séparés par des virgules)</span>
+                        <input
+                          type="text"
+                          value={(item.tags || []).join(', ')}
+                          onChange={(e) =>
+                            updateDraft((n) => {
+                              n.futur.items[idx].tags = e.target.value
+                                .split(',')
+                                .map((s) => s.trim())
+                                .filter(Boolean)
+                              return n
+                            })
+                          }
+                        />
+                      </label>
+                    </div>
+                    <label className="field">
+                      <span>Description</span>
+                      <textarea
+                        rows="2"
+                        value={item.description || ''}
+                        onChange={(e) =>
+                          updateDraft((n) => {
+                            n.futur.items[idx].description = e.target.value
+                            return n
+                          })
+                        }
+                      />
+                    </label>
+                    <div className="studio__danger">
+                      <button
+                        type="button"
+                        className="btn btn--ghost btn--sm"
+                        onClick={() =>
+                          updateDraft((n) => {
+                            n.futur.items = n.futur.items.filter((_, i) => i !== idx)
+                            return n
+                          })
+                        }
+                      >
+                        <i className="bi bi-trash" aria-hidden="true" /> Supprimer
+                      </button>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           )}

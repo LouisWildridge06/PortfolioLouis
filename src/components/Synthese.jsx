@@ -3,7 +3,7 @@ import DocCard from './DocCard.jsx'
 
 export default function Synthese({ synthese, onPreview }) {
   return (
-    <section id="synthese" className="section" aria-labelledby="synthese-title">
+    <section id="synthese" className="section section--deep" aria-labelledby="synthese-title">
       <div className="container">
         <SectionHead id="synthese-title" title="Tableau de synthèse">
           {synthese.description}

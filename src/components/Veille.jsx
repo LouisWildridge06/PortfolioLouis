@@ -16,7 +16,7 @@ export default function Veille({ veille = [], onPreview }) {
   }, [veille, activeTheme])
 
   return (
-    <section id="veille" className="section" aria-labelledby="veille-title">
+    <section id="veille" className="section section--deep" aria-labelledby="veille-title">
       <div className="container">
         <SectionHead id="veille-title" title="Veille technologique">
           Sujets suivis, synthèses, points clés pour l'oral et sources de référence.

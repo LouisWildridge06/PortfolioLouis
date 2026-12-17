@@ -15,7 +15,7 @@ export default function Autres({ autres = [], onPreview }) {
   }, [autres, activeCat])
 
   return (
-    <section id="autres" className="section section--deep" aria-labelledby="autres-title">
+    <section id="autres" className="section" aria-labelledby="autres-title">
       <div className="container">
         <SectionHead id="autres-title" title="Autres &amp; Ressources">
           Certifications, supports d'oral, comptes-rendus et liens complémentaires pour les entreprises et le jury.

@@ -3,9 +3,9 @@ import DocCard from './DocCard.jsx'
 
 export default function CV({ cv, onPreview }) {
   return (
-    <section id="cv" className="section section--deep" aria-labelledby="cv-title">
+    <section id="cv" className="section" aria-labelledby="cv-title">
       <div className="container">
-        <SectionHead id="cv-title" title="Curriculum vitæ">
+        <SectionHead id="cv-title" title="Mon CV">
           Consulte mon CV en direct ou télécharge-le pour le lire hors ligne.
         </SectionHead>
         <div className="relics">

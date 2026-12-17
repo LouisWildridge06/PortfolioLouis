@@ -8,9 +8,19 @@ import { asset, isImageFile, isPdfFile } from '../data.js'
 export default function PreviewModal({ item, onClose }) {
   const dialogRef = useRef(null)
   const [index, setIndex] = useState(0)
+  const [fileStatus, setFileStatus] = useState('ok') // 'ok' | 'missing'
+
+  const images = item?.images ?? []
+  const currentImg = images[index]
+  const docPath = item?.path ? asset(item.path) : ''
+  const isGallery = images.length > 0
+  const isImage = isGallery || isImageFile(item?.path, item?.format)
+  const isPdf = !isGallery && isPdfFile(item?.path, item?.format)
+  const activeSrc = currentImg ? asset(currentImg.path || currentImg.src) : docPath
 
   useEffect(() => {
     setIndex(0)
+    setFileStatus('ok')
     const dialog = dialogRef.current
     if (!dialog) return
     if (item && !dialog.open) {
@@ -20,17 +30,30 @@ export default function PreviewModal({ item, onClose }) {
     }
   }, [item])
 
+  useEffect(() => {
+    if (!item || !isPdf || !activeSrc) return undefined
+    let cancelled = false
+    fetch(activeSrc, { method: 'HEAD' })
+      .then((res) => {
+        if (cancelled) return
+        const ct = (res.headers.get('content-type') || '').toLowerCase()
+        if (!res.ok || ct.includes('text/html')) {
+          setFileStatus('missing')
+        } else {
+          setFileStatus('ok')
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setFileStatus('missing')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [item, isPdf, activeSrc])
+
   const onBackdrop = (e) => {
     if (e.target === dialogRef.current) onClose()
   }
-
-  const images = item?.images ?? []
-  const currentImg = images[index]
-  const docPath = item?.path ? asset(item.path) : ''
-  const isGallery = images.length > 0
-  const isImage = isGallery || isImageFile(item?.path, item?.format)
-  const isPdf = !isGallery && isPdfFile(item?.path, item?.format)
-  const activeSrc = currentImg ? asset(currentImg.path || currentImg.src) : docPath
 
   return (
     <dialog
@@ -60,12 +83,21 @@ export default function PreviewModal({ item, onClose }) {
             {!isGallery && isImage && activeSrc && (
               <img src={activeSrc} alt={item.titre} />
             )}
-            {isPdf && activeSrc && (
+            {isPdf && activeSrc && fileStatus === 'ok' && (
               <iframe
                 className="modal__pdf"
                 src={activeSrc}
                 title={`Aperçu PDF — ${item.titre}`}
               />
+            )}
+            {isPdf && fileStatus === 'missing' && (
+              <div className="modal__fallback">
+                <i className="bi bi-file-earmark-x" aria-hidden="true" />
+                <p>Le fichier PDF n'est pas encore présent à l'emplacement prévu ({item.path}).</p>
+                <p className="modal__hint">
+                  Ajoute-le via l'Atelier en local (<code>npm run dev</code>) ou copie-le dans <code>public/{item.path}</code>, puis pousse sur GitHub.
+                </p>
+              </div>
             )}
             {!isImage && !isPdf && (
               <div className="modal__fallback">

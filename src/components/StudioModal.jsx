@@ -5,7 +5,6 @@ const TABS = [
   { id: 'projets', label: 'Projets' },
   { id: 'futur', label: 'Projets futurs' },
   { id: 'veille', label: 'Veille' },
-  { id: 'autres', label: 'Autres / Ressources' },
   { id: 'docs', label: 'CV & Synthèse' },
   { id: 'profil', label: 'Profil & Contact' },
   { id: 'publish', label: 'Mise en ligne' },
@@ -162,7 +161,6 @@ export default function StudioModal({ portfolio, localFiles = [], onFilesChange,
     setTab(nextTab)
     if (nextTab === 'projets') setSelectedId(draft.projets?.[0]?.id || null)
     if (nextTab === 'veille') setSelectedId(draft.veille?.[0]?.id || null)
-    if (nextTab === 'autres') setSelectedId(draft.autres?.[0]?.id || null)
   }
 
   const fileSet = useMemo(() => new Set(localFiles), [localFiles])
@@ -184,9 +182,6 @@ export default function StudioModal({ portfolio, localFiles = [], onFilesChange,
     for (const v of draft.veille || []) {
       if (v.path) check(`Veille "${v.titre}"`, v.path)
     }
-    for (const a of draft.autres || []) {
-      if (a.path) check(`Ressource "${a.titre}"`, a.path)
-    }
     check('Tableau de synthèse', draft.synthese?.path)
     check('CV', draft.cv?.path)
     return refs
@@ -194,7 +189,6 @@ export default function StudioModal({ portfolio, localFiles = [], onFilesChange,
 
   const selectedProjet = draft.projets?.find((p) => p.id === selectedId) || null
   const selectedVeille = draft.veille?.find((v) => v.id === selectedId) || null
-  const selectedAutre = draft.autres?.find((a) => a.id === selectedId) || null
 
   const patchItem = (listKey, id, patch) => {
     updateDraft((next) => {
@@ -240,25 +234,6 @@ export default function StudioModal({ portfolio, localFiles = [], onFilesChange,
     }
     updateDraft((next) => {
       next.veille.unshift(item)
-      return next
-    })
-    setSelectedId(item.id)
-  }
-
-  const addAutre = () => {
-    const item = {
-      id: makeId('autre'),
-      categorie: 'Certification',
-      titre: 'Nouvelle ressource',
-      description: 'Certification, support de présentation d’oral ou lien complémentaire.',
-      icon: 'bi-award',
-      tags: [],
-      path: '',
-      format: 'PDF',
-      cta: 'Télécharger',
-    }
-    updateDraft((next) => {
-      next.autres.unshift(item)
       return next
     })
     setSelectedId(item.id)
@@ -928,160 +903,6 @@ export default function StudioModal({ portfolio, localFiles = [], onFilesChange,
                   </div>
                 ) : (
                   <p className="empty-state">Sélectionne ou ajoute une entrée de veille à gauche.</p>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* ---------------- AUTRES ---------------- */}
-          {tab === 'autres' && (
-            <div className="studio__split">
-              <div className="studio__list">
-                <button type="button" className="btn btn--gold btn--sm studio__add" onClick={addAutre}>
-                  <i className="bi bi-plus-lg" aria-hidden="true" /> Ajouter une ressource
-                </button>
-                {draft.autres.map((a, idx) => (
-                  <div key={a.id} className={`studio__item ${selectedId === a.id ? 'is-selected' : ''}`}>
-                    <button type="button" className="studio__item-btn" onClick={() => setSelectedId(a.id)}>
-                      <span className="badge badge--neutral">{a.categorie || 'Autre'}</span>
-                      <strong>{a.titre || 'Sans titre'}</strong>
-                    </button>
-                    <div className="studio__item-ops">
-                      <button
-                        type="button"
-                        aria-label="Monter"
-                        disabled={idx === 0}
-                        onClick={() => updateDraft((n) => ({ ...n, autres: moveItem(n.autres, idx, -1) }))}
-                      >
-                        <i className="bi bi-arrow-up" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Descendre"
-                        disabled={idx === draft.autres.length - 1}
-                        onClick={() => updateDraft((n) => ({ ...n, autres: moveItem(n.autres, idx, 1) }))}
-                      >
-                        <i className="bi bi-arrow-down" />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="studio__editor">
-                {selectedAutre ? (
-                  <div className="studio__form">
-                    <div className="studio__row">
-                      <label className="field">
-                        <span>Catégorie</span>
-                        <input
-                          type="text"
-                          value={selectedAutre.categorie || ''}
-                          placeholder="Certification, Oral, Compte-rendu, Lien…"
-                          onChange={(e) => patchItem('autres', selectedAutre.id, { categorie: e.target.value })}
-                        />
-                      </label>
-                      <label className="field">
-                        <span>Icône</span>
-                        <select
-                          value={selectedAutre.icon || 'bi-bookmark-star'}
-                          onChange={(e) => patchItem('autres', selectedAutre.id, { icon: e.target.value })}
-                        >
-                          {ICON_OPTIONS.map((o) => (
-                            <option key={o.value} value={o.value}>{o.label}</option>
-                          ))}
-                        </select>
-                      </label>
-                    </div>
-
-                    <label className="field">
-                      <span>Titre</span>
-                      <input
-                        type="text"
-                        value={selectedAutre.titre || ''}
-                        onChange={(e) => patchItem('autres', selectedAutre.id, { titre: e.target.value })}
-                      />
-                    </label>
-
-                    <label className="field">
-                      <span>Description</span>
-                      <textarea
-                        rows="3"
-                        value={selectedAutre.description || ''}
-                        onChange={(e) => patchItem('autres', selectedAutre.id, { description: e.target.value })}
-                      />
-                    </label>
-
-                    <label className="field">
-                      <span>Tags (séparés par des virgules)</span>
-                      <input
-                        type="text"
-                        value={(selectedAutre.tags || []).join(', ')}
-                        onChange={(e) =>
-                          patchItem('autres', selectedAutre.id, {
-                            tags: e.target.value.split(',').map((s) => s.trim()).filter(Boolean),
-                          })
-                        }
-                      />
-                    </label>
-
-                    <div className="studio__box">
-                      <div className="studio__box-head">
-                        <span>Fichier ou lien externe</span>
-                        <UploadControl
-                          folder="autres"
-                          accept=".pdf,.png,.jpg,.jpeg,.webp,.docx,.xlsx,.pptx"
-                          label="Téléverser un fichier"
-                          setNotice={setNotice}
-                          onUploaded={(filePath, fileName) => {
-                            refreshFiles()
-                            patchItem('autres', selectedAutre.id, {
-                              path: filePath,
-                              format: getExtension(fileName) || 'PDF',
-                            })
-                          }}
-                        />
-                      </div>
-                      <div className="studio__row">
-                        <label className="field">
-                          <span>Chemin local ou URL (https://...)</span>
-                          <input
-                            type="text"
-                            value={selectedAutre.path || ''}
-                            placeholder="documents/autres/certif.pdf ou https://..."
-                            onChange={(e) => patchItem('autres', selectedAutre.id, { path: e.target.value })}
-                          />
-                        </label>
-                        <label className="field">
-                          <span>Format</span>
-                          <input
-                            type="text"
-                            value={selectedAutre.format || ''}
-                            placeholder="PDF, PNG, Lien…"
-                            onChange={(e) => patchItem('autres', selectedAutre.id, { format: e.target.value })}
-                          />
-                        </label>
-                      </div>
-                    </div>
-
-                    <div className="studio__danger">
-                      <button
-                        type="button"
-                        className="btn btn--ghost btn--sm"
-                        onClick={() => {
-                          const nextList = draft.autres.filter((a) => a.id !== selectedAutre.id)
-                          updateDraft((n) => ({ ...n, autres: nextList }))
-                          setSelectedId(nextList[0]?.id || null)
-                        }}
-                      >
-                        <i className="bi bi-trash" aria-hidden="true" /> Supprimer cette ressource
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <p className="empty-state">
-                    Ajoute ici tes certifications (SecNumAcadémie, Pix…), supports d'oral, comptes-rendus ou liens externes.
-                  </p>
                 )}
               </div>
             </div>

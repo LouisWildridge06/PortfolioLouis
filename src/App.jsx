@@ -5,7 +5,6 @@ import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
 import FutureGoals from './components/FutureGoals.jsx'
 import Veille from './components/Veille.jsx'
-import Autres from './components/Autres.jsx'
 import Synthese from './components/Synthese.jsx'
 import CV from './components/CV.jsx'
 import Contact from './components/Contact.jsx'
@@ -56,7 +55,6 @@ export default function App() {
         <Projects projets={portfolio.projets} onPreview={setPreviewItem} />
         <FutureGoals futur={portfolio.futur} />
         <Veille veille={portfolio.veille} onPreview={setPreviewItem} />
-        <Autres autres={portfolio.autres} onPreview={setPreviewItem} />
         <Synthese synthese={portfolio.synthese} onPreview={setPreviewItem} />
         <CV cv={portfolio.cv} onPreview={setPreviewItem} />
         <Contact config={portfolio.config} />

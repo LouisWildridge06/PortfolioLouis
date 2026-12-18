@@ -55,7 +55,7 @@ export default function ProjectModal({ projet, onClose, onPreviewDocument }) {
           </div>
 
           <div className="modal__body modal__body--project">
-            {images.length > 0 && current && (
+            {images.length > 0 && current ? (
               <div className="project-gallery">
                 <img src={currentSrc} alt={current.alt || projet.titre} />
                 {images.length > 1 && (
@@ -79,6 +79,13 @@ export default function ProjectModal({ projet, onClose, onPreviewDocument }) {
                     </button>
                   </div>
                 )}
+              </div>
+            ) : (
+              <div className="empty-card">
+                <i className="bi bi-images" aria-hidden="true" />
+                <p>
+                  Aucune capture d'écran ni preuve ajoutée pour le moment. Tu pourras les téléverser depuis l'<strong>Atelier</strong> en local (<code>npm run dev</code>).
+                </p>
               </div>
             )}
 

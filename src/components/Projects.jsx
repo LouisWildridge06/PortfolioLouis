@@ -54,7 +54,6 @@ export default function Projects({ projets = [], onPreview }) {
           <div className="relics">
             {visible.map((p) => {
               const isPerso = p.categorie === 'perso'
-              const hasDetails = Boolean(p.details || p.images?.length || p.document || p.demoUrl || p.githubUrl)
               const docPath = p.document?.path ? asset(p.document.path) : ''
               const canPreviewDoc = p.document?.path && isPreviewable(p.document.path, p.document.format)
 
@@ -84,11 +83,9 @@ export default function Projects({ projets = [], onPreview }) {
                   )}
 
                   <div className="relic__actions">
-                    {hasDetails && (
-                      <button type="button" className="btn btn--gold btn--sm" onClick={() => setSelected(p)}>
-                        <i className="bi bi-eye" aria-hidden="true" /> Détails &amp; aperçu
-                      </button>
-                    )}
+                    <button type="button" className="btn btn--gold btn--sm" onClick={() => setSelected(p)}>
+                      <i className="bi bi-eye" aria-hidden="true" /> Détails &amp; aperçu
+                    </button>
                     {p.demoUrl && (
                       <a className="btn btn--ghost btn--sm" href={p.demoUrl} target="_blank" rel="noopener noreferrer">
                         <i className="bi bi-box-arrow-up-right" aria-hidden="true" /> Démo

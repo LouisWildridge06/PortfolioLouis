@@ -54,7 +54,7 @@ export default function Contact({ config }) {
   }
 
   return (
-    <section id="contact" className="section section--deep" aria-labelledby="contact-title">
+    <section id="contact" className="section" aria-labelledby="contact-title">
       <div className="container container--narrow">
         <SectionHead id="contact-title" title="Me contacter">
           {formspreeReady

@@ -80,8 +80,8 @@
       "periode": "BTS SIO",
       "titre": "BackStage",
       "icon": "bi-layers",
-      "description": "Projet BackStage — présentation, captures et livrables à venir.",
-      "details": "",
+      "description": "Projet BackStage — présentation, captures d'écran et preuves à venir.",
+      "details": "Espace dédié au projet BackStage : contexte, fonctionnalités réalisées, captures d'écran et preuves de réalisation pour les entreprises et l'oral BTS SIO.",
       "tags": ["BackStage", "À venir"],
       "demoUrl": "",
       "githubUrl": "",
@@ -135,7 +135,6 @@
       "format": "PDF"
     }
   ],
-  "autres": [],
   "synthese": {
     "titre": "Tableau de synthèse",
     "description": "Réalisations professionnelles de mon année de BTS SIO SLAM et de mon stage (épreuve E5).",

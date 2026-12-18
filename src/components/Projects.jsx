@@ -26,7 +26,7 @@ export default function Projects({ projets = [], onPreview }) {
   }, [projets, filter])
 
   return (
-    <section id="projets" className="section section--deep" aria-labelledby="projets-title">
+    <section id="projets" className="section" aria-labelledby="projets-title">
       <div className="container">
         <SectionHead id="projets-title" title="Projets">
           Réalisations de ma formation BTS SIO et projets personnels, consultables avec aperçu et liens directs.

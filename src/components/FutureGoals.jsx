@@ -4,7 +4,7 @@ export default function FutureGoals({ futur }) {
   const items = futur?.items ?? []
 
   return (
-    <section id="futur" className="section" aria-labelledby="futur-title">
+    <section id="futur" className="section section--deep" aria-labelledby="futur-title">
       <div className="container">
         <SectionHead id="futur-title" title="Projets futurs &amp; Objectifs">
           {futur?.description || "Les domaines que je vise après mon BTS SIO SLAM : développement de jeux vidéo, DevOps et ingénierie logicielle."}

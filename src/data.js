@@ -33,8 +33,8 @@ export const isPreviewable = (path = '', format = '') =>
 export const sections = [
   { id: 'accueil', label: 'Accueil' },
   { id: 'competences', label: 'Compétences' },
-  { id: 'projets', label: 'Projets' },
   { id: 'futur', label: 'Projets futurs' },
+  { id: 'projets', label: 'Projets' },
   { id: 'veille', label: 'Veille' },
   { id: 'synthese', label: 'Synthèse' },
   { id: 'cv', label: 'CV' },

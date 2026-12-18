@@ -52,8 +52,8 @@ export default function App() {
       <main>
         <Hero hero={portfolio.hero} fiche={portfolio.fiche} />
         <Skills competences={portfolio.competences} />
-        <Projects projets={portfolio.projets} onPreview={setPreviewItem} />
         <FutureGoals futur={portfolio.futur} />
+        <Projects projets={portfolio.projets} onPreview={setPreviewItem} />
         <Veille veille={portfolio.veille} onPreview={setPreviewItem} />
         <Synthese synthese={portfolio.synthese} onPreview={setPreviewItem} />
         <CV cv={portfolio.cv} onPreview={setPreviewItem} />

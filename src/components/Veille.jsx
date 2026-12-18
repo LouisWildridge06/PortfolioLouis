@@ -127,7 +127,7 @@ export default function Veille({ veille = [], onPreview }) {
                         </a>
                       ) : (
                         <a className="btn btn--ghost btn--sm" href={resolved} download>
-                          <i className="bi bi-download" aria-hidden="true" /> Télécharger
+                          <i className="bi bi-download" aria-hidden="true" /> Télécharger{v.format ? ` (${v.format})` : ''}
                         </a>
                       )}
                     </div>

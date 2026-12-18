@@ -51,30 +51,39 @@ function moveItem(arr, index, delta) {
   return copy
 }
 
-function UploadControl({ folder, accept, label, onUploaded, setNotice }) {
+function UploadControl({ folder, accept, label, multiple = false, onUploaded, setNotice }) {
   const inputRef = useRef(null)
   const [busy, setBusy] = useState(false)
 
   const handleFile = async (e) => {
-    const file = e.target.files?.[0]
+    const files = Array.from(e.target.files || [])
     e.target.value = ''
-    if (!file) return
+    if (files.length === 0) return
     setBusy(true)
     try {
-      const contentBase64 = await fileToBase64(file)
-      const res = await fetch('/__studio/upload', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          folder,
-          fileName: file.name,
-          contentBase64,
-        }),
-      })
-      const data = await res.json()
-      if (!res.ok || !data.ok) throw new Error(data.error || "Échec de l'envoi")
-      onUploaded(data.path, file.name)
-      setNotice({ kind: 'ok', text: `Fichier envoyé dans public/${data.path}` })
+      const uploaded = []
+      for (const file of files) {
+        const contentBase64 = await fileToBase64(file)
+        const res = await fetch('/__studio/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            folder,
+            fileName: file.name,
+            contentBase64,
+          }),
+        })
+        const data = await res.json()
+        if (!res.ok || !data.ok) throw new Error(data.error || "Échec de l'envoi")
+        uploaded.push({ path: data.path, fileName: file.name })
+      }
+      if (multiple) {
+        onUploaded(uploaded)
+        setNotice({ kind: 'ok', text: `${uploaded.length} fichier(s) envoyé(s) dans public/documents/${folder}/` })
+      } else {
+        onUploaded(uploaded[0].path, uploaded[0].fileName)
+        setNotice({ kind: 'ok', text: `Fichier envoyé dans public/${uploaded[0].path}` })
+      }
     } catch (err) {
       setNotice({ kind: 'error', text: err.message })
     } finally {
@@ -84,7 +93,7 @@ function UploadControl({ folder, accept, label, onUploaded, setNotice }) {
 
   return (
     <>
-      <input ref={inputRef} type="file" accept={accept} className="sr-only" onChange={handleFile} />
+      <input ref={inputRef} type="file" accept={accept} multiple={multiple} className="sr-only" onChange={handleFile} />
       <button
         type="button"
         className="btn btn--ghost btn--sm"
@@ -488,13 +497,17 @@ export default function StudioModal({ portfolio, localFiles = [], onFilesChange,
                         <UploadControl
                           folder="projets"
                           accept="image/*"
-                          label="Ajouter une image"
+                          multiple
+                          label="Ajouter des captures"
                           setNotice={setNotice}
-                          onUploaded={(filePath, fileName) => {
+                          onUploaded={(items) => {
                             refreshFiles()
                             const nextImages = [
                               ...(selectedProjet.images || []),
-                              { path: filePath, alt: `${selectedProjet.titre} — ${fileName}` },
+                              ...items.map((it) => ({
+                                path: it.path,
+                                alt: `${selectedProjet.titre} — ${it.fileName}`,
+                              })),
                             ]
                             patchItem('projets', selectedProjet.id, { images: nextImages })
                           }}
@@ -850,17 +863,17 @@ export default function StudioModal({ portfolio, localFiles = [], onFilesChange,
 
                     <div className="studio__box">
                       <div className="studio__box-head">
-                        <span>Dossier PDF ou lien associé</span>
+                        <span>Document Word / PDF ou lien associé</span>
                         <UploadControl
                           folder="veille"
-                          accept=".pdf,.doc,.docx,.pptx,.png,.jpg"
-                          label="Téléverser un dossier"
+                          accept=".doc,.docx,.pdf,.odt,.pptx,.png,.jpg"
+                          label="Téléverser un Word / PDF"
                           setNotice={setNotice}
                           onUploaded={(filePath, fileName) => {
                             refreshFiles()
                             patchItem('veille', selectedVeille.id, {
                               path: filePath,
-                              format: getExtension(fileName) || 'PDF',
+                              format: getExtension(fileName) || 'DOCX',
                             })
                           }}
                         />

@@ -77,16 +77,49 @@
     {
       "id": "backstage",
       "categorie": "formation",
-      "periode": "BTS SIO",
-      "titre": "BackStage",
+      "periode": "BTS SIO · Épreuve E5",
+      "titre": "BackStage — Les Nuits du Phare",
       "icon": "bi-layers",
-      "description": "Projet BackStage — présentation, captures d'écran et preuves à venir.",
-      "details": "Espace dédié au projet BackStage : contexte, fonctionnalités réalisées, captures d'écran et preuves de réalisation pour les entreprises et l'oral BTS SIO.",
-      "tags": ["BackStage", "À venir"],
+      "description": "Application web de coordination d'événement culturel : gestion des activités, affectation des bénévoles habilités, déclarations d'incidents et hébergement VPS OVHcloud.",
+      "details": "Application de gestion pour le festival 'Les Nuits du Phare' : poste de pilotage avec calcul d'indicateurs de préparation, affectation des bénévoles selon leurs compétences/habilitations, gestion du workflow d'incidents (critique / mineur), vue publique du programme et préconisation d'infrastructure VPS OVHcloud avec sauvegarde automatique.",
+      "tags": ["PHP / Slim", "SQL / Vues & Triggers", "Rôles & Habilitations", "VPS OVHcloud", "Gestion d'incidents"],
       "demoUrl": "",
       "githubUrl": "",
       "document": null,
-      "images": []
+      "images": [
+        {
+          "path": "documents/projets/backstage/03-poste-pilotage-indicateurs.png",
+          "alt": "BackStage — Poste de pilotage et indicateurs de préparation"
+        },
+        {
+          "path": "documents/projets/backstage/01-connexion-coordination.png",
+          "alt": "BackStage — Espace de connexion et gestion des rôles"
+        },
+        {
+          "path": "documents/projets/backstage/05-coordination-activites.png",
+          "alt": "BackStage — Coordination et statuts des activités"
+        },
+        {
+          "path": "documents/projets/backstage/02-creation-activite-incident.png",
+          "alt": "BackStage — Formulaire de création d'activité et déclaration d'incident"
+        },
+        {
+          "path": "documents/projets/backstage/07-pilotage-incidents-prioritaires.png",
+          "alt": "BackStage — Traitement et résolution des incidents prioritaires"
+        },
+        {
+          "path": "documents/projets/backstage/04-fiche-activite-tracabilite.png",
+          "alt": "BackStage — Fiche activité, affectations et traçabilité"
+        },
+        {
+          "path": "documents/projets/backstage/06-programme-public.png",
+          "alt": "BackStage — Vue publique du programme des activités"
+        },
+        {
+          "path": "documents/projets/backstage/08-preconisation-vps-ovh.png",
+          "alt": "BackStage — Préconisation et dimensionnement hébergement VPS OVHcloud"
+        }
+      ]
     }
   ],
   "futur": {

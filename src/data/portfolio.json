@@ -43,16 +43,40 @@
       "periode": "BTS SIO · Stage",
       "titre": "CRM Nice Volley Ball",
       "icon": "bi-bar-chart-line",
-      "description": "Tableau de bord de gestion pour un club sportif : statistiques, courbe d'affluence, intégration Weezevent et Brevo.",
-      "details": "Conception d'un CRM interne permettant au club de centraliser les données spectateurs, suivre l'affluence par match et automatiser l'envoi de campagnes via Brevo à partir des données Weezevent.",
-      "tags": ["Dashboard", "Weezevent", "Brevo"],
+      "description": "Tableau de bord et CRM de gestion des spectateurs : segmentation des contacts, synchronisation Weezevent / Brevo, conformité RGPD (désinscription) et cadrage hébergement VPS.",
+      "details": "Développement et intégration pour le club professionnel Nice Volley Ball : centralisation de plus de 12 000 contacts avec segmentation par groupes (abonnés, billetterie, partenaires), gestion des préférences opt-in / opt-out, intégration de campagnes Brevo avec workflow de désinscription conforme RGPD (formulaire et confirmation e-mail), et cadrage technique pour l'hébergement du CRM sur VPS.",
+      "tags": ["CRM & Contacts", "Weezevent", "Brevo / Mailing", "RGPD & Opt-out", "VPS / Cadrage"],
       "demoUrl": "",
       "githubUrl": "",
       "document": null,
       "images": [
         {
-          "path": "documents/projet/image nvb/capture nvb1.png",
-          "alt": "Capture du CRM Nice Volley Ball"
+          "path": "documents/projets/nvb/01-gestion-contacts-groupes.png",
+          "alt": "CRM Nice Volley Ball — Gestion des contacts, groupes et export Brevo"
+        },
+        {
+          "path": "documents/projets/nvb/02-optin-optout-brevo.png",
+          "alt": "CRM Nice Volley Ball — Contrôle des préférences de réception e-mails"
+        },
+        {
+          "path": "documents/projets/nvb/03-email-newsletter-rgpd.png",
+          "alt": "CRM Nice Volley Ball — E-mail d'information et lien de désinscription RGPD"
+        },
+        {
+          "path": "documents/projets/nvb/04-page-desinscription.png",
+          "alt": "CRM Nice Volley Ball — Page intermédiaire de désinscription"
+        },
+        {
+          "path": "documents/projets/nvb/05-formulaire-desinscription-rgpd.png",
+          "alt": "CRM Nice Volley Ball — Formulaire de désinscription conforme CNIL / RGPD"
+        },
+        {
+          "path": "documents/projets/nvb/06-communication-vps-cadrage.png",
+          "alt": "CRM Nice Volley Ball — Échanges et cadrage pour recommandation VPS"
+        },
+        {
+          "path": "documents/projets/nvb/07-communication-weezevent-brevo.png",
+          "alt": "CRM Nice Volley Ball — Coordination technique Weezevent et Brevo"
         }
       ]
     },
